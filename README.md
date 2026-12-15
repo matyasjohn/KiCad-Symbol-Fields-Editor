@@ -24,13 +24,13 @@ Tabulkový editor polí v knihovnách symbolů KiCadu (`.kicad_sym`), podobný o
 
 ## Použití
 
-1. Stáhni `KiCad Symbol Fields Editor.cmd` a spusť ho dvojklikem.
+1. Stáhni repozitář (*Code → Download ZIP* nebo `git clone`), rozbal ho a spusť `KiCad Symbol Fields Editor.cmd` dvojklikem. Složka `app` musí zůstat vedle něj.
 2. Otevře se okno aplikace; knihovnu otevři tlačítkem **Otevřít…** (Ctrl+O).
 3. Uprav a ulož (Ctrl+S).
 
-Tlačítkem **Zástupce…** si aplikace vytvoří zástupce s ikonou na ploše nebo v nabídce Start (lze ho připnout na hlavní panel). Po přesunutí `.cmd` zástupce vytvoř znovu.
+Tlačítkem **Zástupce…** si aplikace vytvoří zástupce s ikonou na ploše nebo v nabídce Start (lze ho připnout na hlavní panel). Po přesunutí složky s aplikací zástupce vytvoř znovu.
 
-Windows může u souboru staženého z internetu zobrazit varování SmartScreen – v *Vlastnosti → Odblokovat* ho lze povolit trvale.
+Windows může u souborů stažených z internetu zobrazit varování SmartScreen – u staženého ZIPu ho předejdeš tím, že před rozbalením dáš *Vlastnosti → Odblokovat*.
 
 | Klávesa | Akce |
 |---|---|
@@ -52,11 +52,31 @@ Pravé tlačítko na záhlaví sloupce = správa pole. Sloupce lze přesouvat ta
 
 ## Jak to funguje
 
-Celá aplikace je jeden soubor `.cmd`. Prvních pár řádků spustí skrytý PowerShell, který z téhož souboru načte malý lokální HTTP server a webové rozhraní (HTML/JS). Server běží jen na `localhost` s náhodným klíčem v adrese, otevírá a ukládá soubory přes běžné dialogy Windows a ukončí se po zavření okna aplikace.
+`KiCad Symbol Fields Editor.cmd` spustí skrytý PowerShell se skriptem `app/server.ps1`. Ten běží jako malý lokální HTTP server jen na `localhost` s náhodným klíčem v adrese, posílá do okna Edge/Chrome soubory ze složky `app`, otevírá a ukládá knihovny přes běžné dialogy Windows a ukončí se po zavření okna aplikace. Nic se nesestavuje ani neinstaluje.
+
+```
+KiCad Symbol Fields Editor.cmd   spouštěč
+app/
+  server.ps1      lokální server (soubory, dialogy, zálohy, nastavení, zástupce)
+  index.html      rozvržení okna
+  styles.css      vzhled
+  icon.ico        ikona
+  js/
+    sexpr.js      parser formátu .kicad_sym
+    model.js      datový model, zpět/znovu, přejmenování, odvozené symboly
+    save.js       ukládání – mění jen upravená místa souboru
+    files.js      načítání a otevírání knihoven
+    grid.js       tabulka, editace, schránka, přesun sloupců
+    ui.js         lišta, správa polí, dialogy
+    preview.js    náhled symbolu
+    server.js     komunikace se serverem, nedávné knihovny, hlídání změn
+```
+
+Skripty v `js/` jsou obyčejné skripty načítané v tomto pořadí a sdílejí společné proměnné.
+
+**Úpravy:** změň soubor v `app/` a v okně aplikace stiskni **Ctrl+Shift+R** (F5 je v aplikaci vyhrazené pro znovunačtení knihovny). Změny v `server.ps1` se projeví až po novém spuštění aplikace. `server.ps1` musí zůstat v čistém ASCII (Windows PowerShell 5.1 čte soubory bez BOM v kódování systému).
 
 Nastavení (poslední knihovny, rozložení sloupců, ikona pro zástupce, profil okna prohlížeče) je v `%APPDATA%\KiCadSymbolFieldsEditor\`.
-
-Soubor `.cmd` musí mít konce řádků CRLF a kódování UTF-8 (viz `.gitattributes`).
 
 ## Licence
 

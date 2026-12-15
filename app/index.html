@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>KiCad Symbol Fields Editor</title>
+<link rel="icon" href="icon.ico">
+<link rel="stylesheet" href="styles.css">
+<script src="js/sexpr.js" defer></script>
+<script src="js/model.js" defer></script>
+<script src="js/save.js" defer></script>
+<script src="js/files.js" defer></script>
+<script src="js/grid.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/preview.js" defer></script>
+<script src="js/server.js" defer></script>
+</head>
+<body>
+<header>
+  <span class="title">KiCad Symbol Fields</span>
+  <span class="file" id="fileName">žádná knihovna</span>
+  <button id="btnOpen">Otevřít…</button>
+  <button id="btnSave" class="primary" disabled title="Ctrl+S">Uložit</button>
+  <button id="btnSaveAs" disabled>Uložit jako…</button>
+  <button id="btnReload" disabled title="Znovu načíst knihovnu z disku (F5) – např. po úpravě v KiCadu">↻ Znovu načíst</button>
+  <span class="sep"></span>
+  <button id="btnUndo" disabled title="Ctrl+Z">↶</button>
+  <button id="btnRedo" disabled title="Ctrl+Y">↷</button>
+  <span class="sep"></span>
+  <button id="btnDerive" disabled title="Vytvořit odvozené symboly (stejná grafika, vlastní pole) z vybraného symbolu">+ Odvozený</button>
+  <button id="btnDelSym" disabled title="Smazat vybrané symboly z knihovny">Smazat symbol</button>
+  <span class="sep"></span>
+  <button id="btnAddField" disabled>+ Pole</button>
+  <button id="btnCols" disabled>Sloupce ▾</button>
+  <label class="chk" title="Při přejmenování symbolu změnit i Value, pokud bylo shodné se starým názvem"><input type="checkbox" id="syncValue" checked> Value = název</label>
+  <span class="sep"></span>
+  <input type="search" id="search" placeholder="Hledat… (Ctrl+F)" disabled>
+  <span class="spacer"></span>
+  <span id="status"></span>
+  <button id="btnShortcut" style="display:none" title="Vytvořit zástupce aplikace s ikonou na ploše nebo v nabídce Start">Zástupce…</button>
+</header>
+<main>
+  <div id="tableWrap" tabindex="0">
+    <div id="empty">
+      <div class="big">Otevři knihovnu symbolů <b>.kicad_sym</b></div>
+      <div>tlačítkem „Otevřít…“ (Ctrl+O)</div>
+      <div style="margin-top:14px;font-size:12px;line-height:1.8;text-align:center">
+        <kbd>Enter</kbd>/<kbd>F2</kbd>/dvojklik úprava · <kbd>Ctrl+C</kbd>/<kbd>Ctrl+V</kbd> kopírování bloků (i z Excelu)<br>
+        <kbd>Ctrl+D</kbd> vyplnit dolů · <kbd>Del</kbd> smazat hodnotu · <kbd>Ctrl+Z</kbd> zpět · pravé tlačítko na záhlaví = správa pole
+      </div>
+    </div>
+    <table id="grid"></table>
+    <div id="dropMark"></div>
+  </div>
+  <div id="splitter"></div>
+  <aside id="side">
+    <div id="sideHead">
+      <div class="nm" id="pvName">—</div>
+      <div class="row" id="pvCtl"></div>
+    </div>
+    <div id="svgWrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="hint">kolečko = zoom · táhnout = posun · dvojklik = celý</div></div>
+    <div id="info"></div>
+  </aside>
+</main>
+<div id="menu"></div>
+<div id="dragGhost"></div>
+<div id="colsPanel"></div>
+<div id="drop">Pusť soubor .kicad_sym</div>
+<dialog id="dlgSc">
+  <div style="font-weight:600;font-size:14px;margin-bottom:6px">Vytvořit zástupce</div>
+  <div style="color:var(--muted);margin-bottom:10px">Zástupce s ikonou spustí tuto aplikaci odtud, kde teď leží. Když ji později přesuneš, vytvoř zástupce znovu. Zástupce lze připnout i na hlavní panel.</div>
+  <label class="chk" style="color:var(--ink);margin:4px 0"><input type="checkbox" id="scDesk" checked> Na plochu</label>
+  <label class="chk" style="color:var(--ink);margin:4px 0 12px"><input type="checkbox" id="scStart"> Do nabídky Start</label>
+  <div style="display:flex;gap:6px;justify-content:flex-end"><button id="scCancel">Zrušit</button><button id="scOk" class="primary">Vytvořit</button></div>
+</dialog>
+<dialog id="dlg">
+  <div id="dlgTitle" style="font-weight:600;font-size:14px;margin-bottom:6px"></div>
+  <div style="color:var(--muted);margin-bottom:8px">Názvy nových symbolů, každý na samostatný řádek. Převezmou grafiku a všechna pole rodiče; hodnoty pak upravíš v tabulce (i vložením sloupce z Excelu).</div>
+  <textarea id="dlgNames" rows="10" style="width:100%;font:13px ui-monospace,Consolas,monospace;padding:6px;border:1px solid var(--line);border-radius:5px"></textarea>
+  <label class="chk" style="margin:8px 0"><input type="checkbox" id="dlgSync"> Value = název symbolu</label>
+  <div id="dlgErr" style="color:var(--err);min-height:18px"></div>
+  <div style="display:flex;gap:6px;justify-content:flex-end"><button id="dlgCancel">Zrušit</button><button id="dlgOk" class="primary">Vytvořit</button></div>
+</dialog>
+<input type="file" id="fileInput" accept=".kicad_sym" style="display:none">
+
+</body>
+</html>
