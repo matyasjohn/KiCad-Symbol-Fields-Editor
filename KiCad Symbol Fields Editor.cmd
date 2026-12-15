@@ -25,6 +25,7 @@ function Fail([string]$msg) {
 
 try {
     $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $iconB64 = 'AAABAAcAEBAAAAAAIADqAAAAdgAAABgYAAAAACAATQEAAGABAAAgIAAAAAAgAHQBAACtAgAAMDAAAAAAIAAnAgAAIQQAAEBAAAAAACAACQMAAEgGAACAgAAAAAAgAO0FAABRCQAAAAAAAAAAIADqDAAAPg8AAIlQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAAALFJREFUeF5j1G4IZfv6QbT5/3+GWAYGBkkG4sAzRgbGxdyCr+pYvr4Xa/rP8L+MOH1wIPWf4X/51/diDEz/Gf7HkagZDv4z/I9nwuXsBxOmEmOuBKN8ftZ/mMoCD2+GAg8vvBon7NjGMGHHVrgaFAOQAcgFCgXZeA0DAZAXKAIUGzAaBgzUCYOnDAwMUmTG5VMmUK4iUzPDfwaGxSygLAnKVf8Z/oOyM7EuAWdnHsFX9QABnEmGmyVV0gAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAYAAAAGAgGAAAA4Hc9+AAAARRJREFUeF7tljFOAlEQhv+ZXdjIEWzAgGdQay0IHMAEehLRZLeDUjtjwxZ6BAovYGhoIZ6BLSi4AzFxGTNPKpBdePF1fMk0k7x/3ry/+B8BwGmnUyqU/D5EWgBVAHjatyAFZE7g4TcXnxeDwZKM+Ik/BnBpIZjFNOXgms3N/19cufLlq8e/z+IGEbR5/eaZRPWmKQvOeB9Do3rDlAUelcOubB58f4hwUTs/SO8zmeH2Nd46oxs45c8NNpnHb6ZVie4PvozzDZwPOJqci3MPnA84mpyLD2jMZUdkPPrIFdpBSuXwLgGoaquQhQAz1oB2IW4QDFnTH8DUwZDJygteWL8Wmv5EeAKQrD2xRf1MRPCYcnCj2j/wzWFoidTmUgAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAgAAAAIAgGAAAAc3p69AAAATtJREFUeF7tl71KA1EQhc/M+lNkm9QRtLCSQOz0IXwCUwdFWaJv4BsohEBIbSprn0HtttBUKVJolc6fwsTsyCwuWJhsLtzstbgf7Da7d87MgVn2EH7YjqL1MSdHBDkEUAVQyp5Z4gPAo4j01mSlO2i1PrUu6W3j/LgSCN1CqGZJLI94ysnB82XnhXTySfD1UKB4RryaBPustjsQV3YnPG0wBPU8v5ZInYlkZ4kCeVQZQJj31m+GV+30skSoDTiFNpsnMqsDW5NunZ3OHPJ/O/AXmSvzpjLBuQO+AecO+DWc64BfwyJwvgXOG/Br6NdQHXgz/S+0yCuLUN9iQVP6DCTXpqcs0mMNigBii0UXJQ7Loy5rStWgWHATaTh9urgZp19CTalhebQHIAJwD+B90TEM0Jp3qqFaqqlnvwGvkXHpBITsuAAAAABJRU5ErkJggolQTkcNChoKAAAADUlIRFIAAAAwAAAAMAgGAAAAVwL5hwAAAe5JREFUeF7tmrFOG0EQhv/Z0MVN0uI4kIJXgALcECSUFKAU8AKk4SRs8SK2EMSOIh4AV2kSoSiCgJu8Q5AIYHfISCR07A6aM7aQZUVrOG690X7l6Twz/+2/M5J3CX3IFaI5YrMEohkAWQBP+72XAlcAzgDUWXHttFT53puT7j54tR5NXGv+REA+heIGh3CgjX7f2Pj4q/PjroDxQpQ34M8Ang0eOVUujOKFs1KlLlljAfLlteafHhR/C7W04slG6cORkidac9Wf4gV+rgy24xWINyz4W6omSAhmeq0IvJxQvNRRCktioenUMycEM+dFwGhC8VyQHQGQSSrz7/JWN9RYMUoq7L/IxF3IZ4IA19DLwirbFFGcf4vi/BubVx9MefcryrtfrOIEC7nG2kI2OGijwULOCZvYNWEFXGPdRsMkfiS83wPWFrIhTOJ74L2FggDXhBVwjXUbDZP4kfB+D1hbyIYwie/Bf2GhP0n+Q50yl7ICzZSTJklTgTk+rvQRBg4VP8GOj8ULRKam2sf3tOedCMLBSbm61+5CmlYAnPsjglqaIDW32+jJ5uaxUfwOoNbwi6CWUWZRTum7AgS5e6D5egrgH0MsYl+uGHTuScT7oF+xubVoVg6RmVmu27xwOCf+yrclojpD74jne+u9AS0YpxsQ/UHTAAAAAElFTkSuQmCCiVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC0ElEQVR4Xu2bzU8TQRjGn3d2OYlXNQFqtR64+Ico0eLJg5iYmBiBQKsmetPozYNS5DMmJiT1Sox8xD/EgydIaUuNHkFP7s5rZqWk0ELTwSXbmfmd+rGznfeZmWfmbfYlHMPl3INUwF4WhCECpQH0AzhzXJsE8BtAlcElAq35Hj5vvJ2vHNUvavVF/6OHfT57z5n5PgAvAUGdBEmgZVD4tFRYLB2+UZMA6fzoMDMVAfSe5FcTyK4Ej1SmF1Ya+yYa36Qmx3LMtGxg8IqzAvQplRufbIx5fwbsjbwK/oAoBiIl+FZ9JkQC9E1M9Psi/GboyLdiV4ZisDI7W4tG2xfylUXB/1sOInypXpDa6kL4mwa4faeEgfTSIkDPsIXBKzzfC7KCwNc6lc4YmK4rD7hiTECdk1ECXOi8nTH0+XG6/9WBFFafPDug1o03r/G1Uk6Kgr2mH3raYr0AaglooaZ3OzLnzjdd0uqz/4HusqKLuTHW6UCpMKfTLDbS+XGte1u/BJwAWvPGILRNUO3n7VCGV7h778Bl+eISNn7+aNf01NAWQNd1VfC6bePA+iXgBIhjWnUTToBuGq04cALEoWo3oX0OcNmgywbNwHoPsF4AbRN02aDmX9suG0wY1nuAEyBhM/LUcQKcuuQJw3oBtA9CLht02aAZWO8B1gugbYIuG3TZoBlY7wHqGaHdOJ8VTDg7AoxawjsZJzUBgnpU3lY2lQes2xo9Ea0JVVcHILRQhOBPKFbFXlHhkm0CMPBhe2amGm2DoZAvAKjdwBZ2iIKoZigSoDq1uA3i25YsBckCI1uF99/3BVBsFRa+MOgxAGnwNJDMnC9Pza/WY2wqnR3Ijd4UoI+qtMwwIXYYdKc8PbfWGFfTUVhVVPZIL0PAOwCBASJIEBdBweDh4BUtq8frRBWlXpAF0xCAS3vl80kvqv6lbA2IDnjrgfRWlNsfNZB/AYiT7F9dZ/rfAAAAAElFTkSuQmCCiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFtElEQVR4Xu3b3W8UVRgG8Oc9M4tE2grhI5I2tigIiRdKRMQ78S/QqEGDGLywtNvQFgM3XhhRoxcQSgvbFtCYiEGJJhr/AIlXghb0sshXi21EPkRpC4HuzGtmpc3Ssu2yXRY77/O7bmb3fc/TObNnzhEUQU0y+aAm9DmBPB0KloniYQBzAZQBSBThIywbBjAI4JIKTjtFNwSHcQOHetrbz021MVLoBSobGuZ6PtYKdB2AFYVehwonwM+h6v4gcAf6U6lLhVzpjgNQuXFjVcILNqviTQD3F/KhVHRDCt0XOt3e19LZfydXzzsAT9bWJi7M9JMi+ODmrZ3+f66KYJsfeB+d3LXrej5fL68ALGqqXxoKDkLl8XwuSvfcr54na07vSP022Tdxk/1BdVPdiyGki4M/rTwRBNpV3djwwmTfesIA1DQn1wPuS97yp6VyiH5V01hfN9G3zxmAmqbkBlV8CsCfluVTxFORjoca6zfmasdtnwGi2z7gDkYXYB9jIRDRl3p2dnw7tppxAajalFzshTgKoCIWpdOIQQncUz27d3dnt+SWKeCxd1+e4al+zcGPpTL1wgPRz/mcARi6PP8tPu3H2vKLM/2m7ApHp4CqTXWVXuiOA5gV6xbQICT9aO/OvX9ErRidAnx1Wzj4JpQhTGweqTRzB4he7Pi+nuXavhlD6bRURy+QMneA6K0eB9+UWX4ifGV0Crj5SpcM0dC9HpUr1c21C6F+9AoxrxdDFBvqkFjooN5qDr5Johh+1kXbuEyWTwihq1y0h4+9sEkgS50oFtssnwAscYDMZivMmh2tA0Rbt8mmch/QGdO59p/e+xALKh7IWcL5K/9g5TtvT+cS76b7Jt0TSPHGABjHABjHABjHABjHABjHABgn1U1JLWUPot/txTSvvAJOcr/JDlVxceBKMT/yrir1mkXJT/1MtGhzN0ThKPVnTiecAoxjAIxjAIxjAIxjAIxjAIwr+c/A6P18McVtHaDUSr4QVGzcEDI1nAKMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMYwCMK/mWMJ4NnBjPBhYZzwZOjFOAcQyAcQyAcQyAcQyAcQyAcTwbaFzJF4KKjWcDp4ZTgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEMgHEl3xLGs4ET49nAIuPZwIlxCjCOATCOATCOATCOATCOATCOZwONK/lCULHxbODUcAowjgEwjgEwjgEwjgEwjgEwTqqbGq4DOsN4H6y6Ht0BBq1WTxhwQHiZjTDrb6cip8yWTyecU3SzDzYp9LiD4LDN8gnqfnSiie8BKNthjnri/+DOtLb+KUCXufLpSDT2mYWgUHU/+2FOZswzAQgCdwDAkLkW2DWUTsvB0QD0p1KXFLrPbj/M6YzGfDQAmWnA6XbeBUwYkGFEY50x+jKor6WzX6Hvm2iBbVt72tvPjQtAZP61YAeAX2z3J9aOzbuWbsuuUMaWW7UpudgLcRRARaxbYc+gg64409pxPLv0cfsB+lraT0JlffTjwF6PYisIoWvHDv4tzwDZettS36hqMrbtsEUhUvd7a8d3tys7546gs20de0XwBoC0rX7FSiBAfe/O1Me5qhr3DDBWTXP986ryGYDyWLUm/q6E0HW5/vNHTBqASFXjhiWeeNHK0fL49y0WjgUOazLPc5PIOQVk62vbc6J3zoKVqmgGMDDZRemeuSqCrWVzLjyTz+BH8roDZKturl0I9bcAqAUw656VStmGoLJH0rote5EnH3ccgBGVDQ1zfV9fBfAagJWFhImmJNrDcQSinwdy44u+lk/+KuRqBQcg2yOb6xYEw251CF0lkGUAFgEyH0AZt5xPldz4b+e2XgBwRqHdDnLYS4SHTm3vPD/Vq/8LMaCqGCY9kTcAAAAASUVORK5CYIKJUE5HDQoaCgAAAA1JSERSAAABAAAAAQAIBgAAAFxyqGYAAAyxSURBVHhe7d0NjFV3mcfx33PunRlGikIrQzYFBsWWxu1mo7bGajdmuySrFhujxZe0aX3ZdMuAZUzQsrsm3s3uRlrb7fAyDEtis7XVVIkvrfUdaza+JegazaIpWOgMQ2uYKUKFyjAv59mcERDozHAv987MnfN8P8mEkMC95/+/Od8559x7/8dUp1599x2vGBooXmnyZeZ2lZld6fJFJs12abakeZLNlryxToeAEGxQ8hclHTHpRZdeNFmvu+9186dctqdh1vDe/fdsf6Eep8PqZaPmt7Vd0tzkb0rSZLnLl0t6naSkXrYPqNJ+M9uZerpTg9p5oKvrSJWPVxPTGoAl7e1z0/TkexPZrW56s6RCTUYF1LcRl34s6ZHEGnd0d3Qcna7NnfoAlEpJ69FDbzfZbe66SdKs6Ro8UAcGzPS4p/ZQz6Xzv61SKZ3KbZq6AJRKyeIX+m60VCVJr5/KQQIzxK9duvfAvJYvqFQanoptnvwAlErF1qP9H5Sn6yVbOhWDAma4pyVt6JnX8tBkh2BSA7DoY2uuSdK0S9I1M/wFAaae+a9chdUHOrZk1wsmxaQEYOHHPnJpMW36lEtruJIPVMVl/kix6Ov23betr6pHGkPNA7CkfdW73JPPSn5prTcWCOywuX2ke1PnY7Wcg9oFoFQqLjnS/+8u/4RUw8cFcJqbtHn2vP6P/7q0Y7AW01KTALSuWfMqK6RfdOnaWmwUgPG5264kGXlfd8e27mrnqeoAnLrQ901J86vdGADlst/LtKKno/On5f6PsVT1UdvW9jtvSNL0SXZ+YKr5pXL/3pK72t5WzTNfdABa29veLU+y3/xzqtkAABdttps9tqS97QMX+wgXdQqQPaG7HuEtPqAupOZ2S/emzkcr3ZqKA7D4rtV/Z+bfkNRU6ZMBmDRDpuSd3Ru3fKeSZ6goAIvWtl2bSNk5/yWVPAmAKfFHmS2v5MJg2QHI3upTId0l6ZVTMhQAF6PfLH1juW8RlnUR8A133NGgQvp5dn6g7s2XJ1/6y9LKslbKKisAh19W/Iyk6+p+6ACUfSDv+O9bPl3OVFzwFGDx2tUrTP44H+8FZhQ383d3d3R9baKtnjAAr/noR+cPJelTfLEHmJEODxWHr3ru/u3Pj7f1E54CDCXpPez8wIx1WcNQYcJTgXGPABa3r3mLefpDDv2BGS2V2fXjvTU49hFAqVQ0jXSy8wMzXmLu/5Xt02ONZMwALD7S9yG5/fWMHzqA7F2Bv2o92n9beQFYuTJbm//jzBuQI57+81hHAS85Ami9fP77TboiR0MHIFu65GjfyvMn4vwAmFzrmS0gf9ztk9n9Oc4e2Tl/aW1f9Q5JV+dv6AAkf23r0UN/P24AzJPbmSYgx1znXAw88zmA7HbcIwPF30lqzvHwgegGzBr/4vQNSc+cAqQDxfez8wO5N8t98D2nR/nnawCuW3I/dADZtYBbT0/D6CnAqcP/w5KyzwAAyLfhhrRw2dObN/9h9AhgaKDwVnZ+IIziUGH4b7LRjgbApL8NM3QAktvoPn8qAHYDcwKEMrrP26nz/yN88w8IJZ3VNDA38cFkGTs/EE5yYqDpymRkpJAFAEAwZlqWmJwAAAGZkmXZRUACAASUypclMl0ecOxAeCZfmB0BvDz8TAAh2ZzsCIAbfQIxzUnkNifm2IHw5mSnABwBADHNKUpe1l1EUXtPrFuvqxcuquqBdx/s1Yr7NlT1GAirqay7AwPIJwIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEBgBAAIjAEBg1rq2zfM8/uwrt/VqacsCNTdW923sE4OD2td3qF6HOOPl/avWxRn/Cl1Atd+3r3dZQPI+RkweTgGAwAgAEBgBAAIjAEBgBAAIjAAAgREAIDACAARGAIDACAAQGAEAAiMAQGAEAAiMAACBEQAgsNyvB7D7YG/dvrwsCILplvsVgepZtlpRtYt5ZIHL+6o1mDycAgCBEQAgMAIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEBgBAAIjAEBgBAAIjAAAgREAIDACAARGAIDACAAQGAEAAiMAQGAEAAiMAACBEQAgMAIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEJi1rm3zPI//iXXr63Z4S1sWqLmxsartOzE4qH19h6p6DIxvxX0bcj09xVyPTtLVCxfleohZQPI+RkweTgGAwAgAEBgBAAIjAEBgBAAIjAAAgREAIDACAARGAIDACAAQGAEAAiMAQGAEAAiMAACBEQAgsNyvB7D7YG/dvrwsCILplvsVgepZtlpRtYt5ZIHL+6o1mDycAgCBEQAgMAIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEBgBAAIjAEBgBAAIjAAAgREAIDACAARGAIDACAAQGAEAAiMAQGAEAAiMAACBEQAgMAIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEJi1rm3zPI//iXXr63Z4S1sWqLmxsartOzE4qH19h6p6DIxvxX0bcj09xVyPTtLVCxfleohZQPI+RkweTgGAwAgAEBgBAAIjAEBgBAAIjAAAgREAIDACAARGAIDACAAQGAEAAiMAQGAEAAiMAACBEQAgsNyvB7D7YG/dvrwsCILplvsVgepZtlpRtYt5ZIHL+6o1mDycAgCBEQAgMAIABEYAgMAIABAYAQACIwBAYAQACIwAAIERACAwAgAERgCAwAgAEBgBAAKz1rWrT0reGHgOgKhOZkcAx6OOHgjuWCLzY8EnAYjqWCLnCAAI6lh2CvCHoIMHgvPRI4Bng88CEJLLDmZHAHtCjh4ILpHtSVxGAICAXOmepFAYIQBAQO7akxSGG56S5AHHD0SWNs86uTd5evPm7F2A/4s8E0BAv9pz74OjbwPK5U8GnAAgLtP3s8GfCoB+EHcmgIBSG93nRwPQMGvkfySNBJwGIKLhBk9+dCYA++/Z/oJLP444E0BAPzx17e+s9QDcPx9wIoB4zB45PegzC4IUm0e+KOlEvNkAQhkwNXzlJQHITgPM9PVQUwGE41/r7ug4+pIAZDy1h8LNBxCJ6XNnD/ecNQF7NnV+S9LuSPMBxGG/6Zm74DvjBmD0M0GmDXEmBIjDXP+mUimdKADqebb/UZd+G2dagBCe7v5d347zR/rSZcF37Bgx6Z4QUwIEYab/yPbtCwdAUs9z/f8t6ZdB5gbIu190P9v/8FiDHPvGIDt2jCRJ+o+SzjlfADDjpDJbM9Zv/8y4dwZ65oFtu+TKjgQAzFyf7eno/Ol4mz9uADJDDcN3Szo8c8cOhPb88LD900QzMGEAnrt/+/Myv50Vg4AZx83tH57t7JzwF/iEAcj0dHR9Q1LHjBs+EJnp/u5NnY9daAouGIDMK0+MngqMex4BoH64265L5vb/SzlbZOX8o8yS9juXuCe7JM0v9/8AmHJ9BQ1fu3/j9gPlPHNZRwCZ7o5t3WmSvEMSNxMF6tMxmb293J0/U3YAMr0PbPm5LH2XpJP1OX4gKhtMUt3c09H5i0pmoKIAZHo6tj1pbh/kQ0JA3UhNftszm7d+t9ItqjgAo6cDmzoflWmlpIFKnxBALdmgud3SvXFrtqJXxcq+CDiW1vY7b5AnX5X08oqfGUC1jpuSm7s3bjnnO/6VqCoAmcV3rXqDmX1TUkslTwygKofc/cYDm7r+t5pHuahTgLNlG1As6BpJP6lmQwCUx6SfaSS5rtqdP1N1ADL7/nNrb8+8lrea6V+5OAhMGjdp0+x5/df3bNnyTC2epepTgPMtWrvqpkT2oKTLarGBAEY974k+fOCBrTVdubsmRwBn693Y9bgP+hVZqTgaAKrmMn+4IS28ttY7f6bmRwBnyy4QJmZdLl1b9TQA8fxSrtU9m7ZO2vW1SQ3AqJUrC62Xt9zu7utNuiLeawhUyLXXEn16dBmvMdbxq6XJD8BppVKy+IW+Gy1VSdLrazkIICd2u/SZA/NavqBSaXgqxjR1Afgza21f9TZ3u92kmyQ1T8VAgTp1QvLHsjv29HR0fXuqF9+ZjgCc8eq773jFyEDxZslvlex6ScU6fZGAWhqW/Eey5OFC09CXs/ty1vLBKzGtATjbgnXrZjeNvHhdkibLXb5c0utq9TkFoA7sN7Odqac7E2v63tk36JxOdROA8y37xIfn/HHoZcuSdORKmV1l0jJ3LZR0yZ9+bO6f/vTG6ZxARGeDko5Lnt1x93j241KvmfbK/Sl37WmedXLvnnsfrMt1NP4fv5UbRNP2RcYAAAAASUVORK5CYII='
     $self = $env:KSFE_SELF
     $all  = [IO.File]::ReadAllText($self, [Text.Encoding]::UTF8)
     $mEnd = $all.IndexOf('#' + '#PS-END')
@@ -210,6 +211,29 @@ try {
                     $ex = if ($lastFile -and (Test-Path -LiteralPath $lastFile)) { 'true' } else { 'false' }
                     $rj = ($recent | ForEach-Object { '{"path":' + (JStr $_) + ',"exists":' + $(if (Test-Path -LiteralPath $_) { 'true' } else { 'false' }) + '}' }) -join ','
                     SendJson $ctx ('{"lastFile":' + (JStr $lastFile) + ',"exists":' + $ex + ',"recent":[' + $rj + ']}'); break
+                }
+                'api/shortcut' {
+                    $ico = Join-Path $cfgDir 'icon.ico'
+                    [IO.File]::WriteAllBytes($ico, [Convert]::FromBase64String($iconB64))
+                    $ws = New-Object -ComObject WScript.Shell
+                    $made = @()
+                    $targets = @()
+                    if ((Q $req 'desktop') -eq '1') { $targets += [Environment]::GetFolderPath('Desktop') }
+                    if ((Q $req 'start') -eq '1')   { $targets += [Environment]::GetFolderPath('Programs') }
+                    foreach ($d in $targets) {
+                        $lnkPath = Join-Path $d ($KsfeName + '.lnk')
+                        $lnk = $ws.CreateShortcut($lnkPath)
+                        # target is cmd.exe (not the .cmd itself) so the shortcut can be pinned to the taskbar
+                        $lnk.TargetPath = $env:ComSpec
+                        $lnk.Arguments = '/c ""' + $self + '""'
+                        $lnk.WorkingDirectory = Split-Path -Parent $self
+                        $lnk.IconLocation = "$ico,0"
+                        $lnk.WindowStyle = 7
+                        $lnk.Description = 'Tabulkovy editor poli knihoven symbolu KiCad'
+                        $lnk.Save()
+                        $made += JStr $lnkPath
+                    }
+                    SendJson $ctx ('{"made":[' + ($made -join ',') + ']}'); break
                 }
                 'api/mtime' {
                     $f = LibPath (Q $req 'path')
@@ -419,6 +443,7 @@ kbd{font:11px ui-monospace,monospace;background:#f1efe9;border:1px solid var(--l
   <input type="search" id="search" placeholder="Hledat… (Ctrl+F)" disabled>
   <span class="spacer"></span>
   <span id="status"></span>
+  <button id="btnShortcut" style="display:none" title="Vytvořit zástupce aplikace s ikonou na ploše nebo v nabídce Start">Zástupce…</button>
 </header>
 <main>
   <div id="tableWrap" tabindex="0">
@@ -447,6 +472,13 @@ kbd{font:11px ui-monospace,monospace;background:#f1efe9;border:1px solid var(--l
 <div id="dragGhost"></div>
 <div id="colsPanel"></div>
 <div id="drop">Pusť soubor .kicad_sym</div>
+<dialog id="dlgSc">
+  <div style="font-weight:600;font-size:14px;margin-bottom:6px">Vytvořit zástupce</div>
+  <div style="color:var(--muted);margin-bottom:10px">Zástupce s ikonou spustí tuto aplikaci odtud, kde teď leží. Když ji později přesuneš, vytvoř zástupce znovu. Zástupce lze připnout i na hlavní panel.</div>
+  <label class="chk" style="color:var(--ink);margin:4px 0"><input type="checkbox" id="scDesk" checked> Na plochu</label>
+  <label class="chk" style="color:var(--ink);margin:4px 0 12px"><input type="checkbox" id="scStart"> Do nabídky Start</label>
+  <div style="display:flex;gap:6px;justify-content:flex-end"><button id="scCancel">Zrušit</button><button id="scOk" class="primary">Vytvořit</button></div>
+</dialog>
 <dialog id="dlg">
   <div id="dlgTitle" style="font-weight:600;font-size:14px;margin-bottom:6px"></div>
   <div style="color:var(--muted);margin-bottom:8px">Názvy nových symbolů, každý na samostatný řádek. Převezmou grafiku a všechna pole rodiče; hodnoty pak upravíš v tabulce (i vložením sloupce z Excelu).</div>
@@ -1188,6 +1220,7 @@ document.getElementById('btnCols').onclick=e=>{
 document.getElementById('btnOpen').onclick=openFile;
 document.getElementById('btnSave').onclick=()=>save(false);
 document.getElementById('btnSaveAs').onclick=()=>save(true);
+document.getElementById('btnReload').onclick=()=>reloadLib();
 document.getElementById('btnUndo').onclick=undo;
 document.getElementById('btnRedo').onclick=redo;
 document.getElementById('btnAddField').onclick=addField;
@@ -1469,7 +1502,7 @@ svg.addEventListener('dblclick',fitView);
 new ResizeObserver(()=>{ if(bbox && vb){ fitView(); } }).observe(document.getElementById('svgWrap'));
 
 /* ============================================================
-   Server mode – started by KiCad_Symbol_Fields_Editor.cmd:
+   Server mode – started by "KiCad Symbol Fields Editor.cmd":
    automatically opens the .kicad_sym next to the app and saves to it
    ============================================================ */
 let serverMode=false, serverAvailable=false, serverPath='', serverMtime='';
@@ -1545,6 +1578,15 @@ async function serverInit(){
   let st;
   try{ st=await (await api('api/state')).json(); }catch(_){ return false; }
   serverAvailable=true;
+  const bs=document.getElementById('btnShortcut'); bs.style.display='';
+  bs.onclick=()=>{ const d=document.getElementById('dlgSc'); d.showModal();
+    document.getElementById('scCancel').onclick=()=>d.close();
+    document.getElementById('scOk').onclick=async()=>{
+      const desk=document.getElementById('scDesk').checked, start=document.getElementById('scStart').checked;
+      d.close(); if(!desk&&!start) return;
+      try{ const r=await (await api('api/shortcut?desktop='+(desk?1:0)+'&start='+(start?1:0))).json();
+        status('Zástupce vytvořen: '+r.made.map(x=>dirName(x).split(/[\\/]/).pop()).join(', '),'ok');
+      }catch(err){ status('Zástupce nešlo vytvořit: '+err.message,'err'); } }; };
   try{ const L=await (await api('api/layout')).json();
     if(L&&typeof L==='object'){ layout.order=Array.isArray(L.order)?L.order:[]; layout.hidden=Array.isArray(L.hidden)?L.hidden:[];
       Object.assign(layout.widths,L.widths||{}); layout.side=+L.side||0;

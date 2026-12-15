@@ -28,6 +28,8 @@ Tabulkový editor polí v knihovnách symbolů KiCadu (`.kicad_sym`), podobný o
 2. Otevře se okno aplikace; knihovnu otevři tlačítkem **Otevřít…** (Ctrl+O).
 3. Uprav a ulož (Ctrl+S).
 
+Tlačítkem **Zástupce…** si aplikace vytvoří zástupce s ikonou na ploše nebo v nabídce Start (lze ho připnout na hlavní panel). Po přesunutí `.cmd` zástupce vytvoř znovu.
+
 Windows může u souboru staženého z internetu zobrazit varování SmartScreen – v *Vlastnosti → Odblokovat* ho lze povolit trvale.
 
 | Klávesa | Akce |
@@ -52,7 +54,7 @@ Pravé tlačítko na záhlaví sloupce = správa pole. Sloupce lze přesouvat ta
 
 Celá aplikace je jeden soubor `.cmd`. Prvních pár řádků spustí skrytý PowerShell, který z téhož souboru načte malý lokální HTTP server a webové rozhraní (HTML/JS). Server běží jen na `localhost` s náhodným klíčem v adrese, otevírá a ukládá soubory přes běžné dialogy Windows a ukončí se po zavření okna aplikace.
 
-Nastavení (poslední knihovny, rozložení sloupců, profil okna prohlížeče) je v `%APPDATA%\KiCadSymbolFieldsEditor\`.
+Nastavení (poslední knihovny, rozložení sloupců, ikona pro zástupce, profil okna prohlížeče) je v `%APPDATA%\KiCadSymbolFieldsEditor\`.
 
 Soubor `.cmd` musí mít konce řádků CRLF a kódování UTF-8 (viz `.gitattributes`).
 
