@@ -68,6 +68,7 @@ function saveLayout(){
     const merged=columns.slice(); for(const k of layout.order) if(!merged.includes(k)) merged.push(k);
     layout.order=merged; layout.hidden=[...new Set([...layout.hidden.filter(k=>!columns.includes(k)),...hiddenCols])];
     layout.side=document.getElementById('side').offsetWidth;
+    layout.sort={...sortState};
     fetch('api/layout',{method:'PUT',body:JSON.stringify(layout)}).catch(()=>{});
   },600);
 }
@@ -90,6 +91,7 @@ async function serverInit(){
   try{ const L=await (await api('api/layout')).json();
     if(L&&typeof L==='object'){ layout.order=Array.isArray(L.order)?L.order:[]; layout.hidden=Array.isArray(L.hidden)?L.hidden:[];
       Object.assign(layout.widths,L.widths||{}); layout.side=+L.side||0;
+      if(L.sort&&typeof L.sort.col==='string') layout.sort={col:L.sort.col,dir:L.sort.dir<0?-1:1};
       if(layout.side) document.getElementById('side').style.width=Math.max(260,Math.min(innerWidth-300,layout.side))+'px'; } }catch(_){}
   refreshLibList();
   ping(); setInterval(ping,5000);

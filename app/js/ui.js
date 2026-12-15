@@ -100,10 +100,13 @@ function deriveDialog(){
       lib.syms.splice(idx+1,0,...made);
     });
     dlg.close();
-    if(sortState.col||filterText){ sortState={col:null,dir:1}; filterText=''; document.getElementById('search').value=''; }
+    if(filterText){ filterText=''; document.getElementById('search').value=''; }
     renderTable();
-    const r0=view.indexOf(lib.syms.indexOf(made[0]));
-    act={r:r0+made.length-1,c:visCols.indexOf('Value')>=0?visCols.indexOf('Value'):0}; anchor={r:r0,c:act.c};
+    // select the new rows (a block if they ended up next to each other in the current sort)
+    const rows=made.map(m=>view.indexOf(lib.syms.indexOf(m))).sort((a,b)=>a-b);
+    const vc=visCols.indexOf('Value')>=0?visCols.indexOf('Value'):0;
+    const contiguous=rows[rows.length-1]-rows[0]===rows.length-1;
+    anchor={r:rows[0],c:vc}; act={r:contiguous?rows[rows.length-1]:rows[0],c:vc};
     paintSel(); scrollToActive(); renderPreview(); wrap.focus();
     status('Vytvořeno '+made.length+' odvozených symbolů – uprav hodnoty a ulož','ok');
   };

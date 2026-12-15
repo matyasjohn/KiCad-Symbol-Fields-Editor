@@ -5,13 +5,14 @@ Tabulkový editor polí v knihovnách symbolů KiCadu (`.kicad_sym`), podobný o
 ## Co umí
 
 - všechny symboly knihovny v jedné tabulce, každé pole jako sloupec
+- „elektrotechnické“ řazení podle hodnot: `4n7` < `100n` < `1u`, `470` < `4k7` < `10k`
 - přepisování hodnot, kopírování bloků (i z/do Excelu), vyplnění dolů, zpět/znovu
 - přejmenování symbolů (včetně vnitřních jednotek a odkazů odvozených symbolů)
 - přidání, přejmenování a smazání polí v celé knihovně
 - vytváření odvozených symbolů (`extends`) – např. z jednoho `R` hromadně `R_10k`, `R_4k7`…
 - mazání symbolů
 - náhled grafiky vybraného symbolu (jednotky, De Morgan); grafiku needituje
-- ukládá jen změněná místa – zbytek souboru zůstane beze změny
+- ukládá jen změněná místa – zbytek souboru zůstane beze změny; symboly řadí v souboru stejně jako KiCad (základní, pak odvozené, podle názvu), takže střídání s KiCadem nedělá zbytečné změny
 - před prvním uložením vytvoří zálohu `<knihovna>.kicad_sym.bak`
 - hlídá změny souboru na disku a umí ho znovu načíst (F5), takže jde používat souběžně s KiCadem
 - pamatuje si poslední knihovny a rozložení sloupců
@@ -64,6 +65,7 @@ app/
   js/
     sexpr.js      parser formátu .kicad_sym
     model.js      datový model, zpět/znovu, přejmenování, odvozené symboly
+    sort.js       elektrotechnické řazení
     save.js       ukládání – mění jen upravená místa souboru
     files.js      načítání a otevírání knihoven
     grid.js       tabulka, editace, schránka, přesun sloupců

@@ -17,8 +17,9 @@ function computeView(){
   });
   if(sortState.col){
     const c=sortState.col, d=sortState.dir;
-    view.sort((a,b)=>{ const va=getVal(lib.syms[a],c)??'', vb=getVal(lib.syms[b],c)??'';
-      return d*va.localeCompare(vb,'cs',{numeric:true,sensitivity:'base'}); });
+    view.sort((a,b)=>{ const sa=lib.syms[a], sb=lib.syms[b];
+      const r=eCompare(getVal(sa,c)??'',getVal(sb,c)??'');
+      return d*(r||eCompare(sa.name,sb.name)); });
   }
 }
 function colLabel(c){ return c==='__name'?'Název symbolu':(LABELS[c]||c); }
@@ -40,7 +41,7 @@ function renderTable(){
   cellEls=[];
   view.forEach((si,r)=>{
     const s=lib.syms[si]; const tr=document.createElement('tr');
-    const tdn=document.createElement('td'); tdn.className='rownum'; tdn.textContent=s.isNew?'+':si+1; if(s.isNew) tdn.title='nový, zatím neuložený'; tr.appendChild(tdn);
+    const tdn=document.createElement('td'); tdn.className='rownum'; tdn.title='pořadí v souboru'; tdn.textContent=s.isNew?'+':si+1; if(s.isNew) tdn.title='nový, zatím neuložený'; tr.appendChild(tdn);
     const row=[];
     visCols.forEach((c,ci)=>{ const td=document.createElement('td'); td.dataset.r=r; td.dataset.c=ci; fillCell(td,s,c); tr.appendChild(td); row.push(td); });
     if(symDirty(s)) tr.classList.add('rowdirty');
@@ -152,7 +153,9 @@ grid.addEventListener('click',e=>{
   if(suppressClick) return;
   const th=e.target.closest('th[data-ci]'); if(!th||e.target.closest('.rs')) return;
   const c=visCols[+th.dataset.ci];
-  if(sortState.col===c){ if(sortState.dir>0) sortState.dir=-1; else sortState.col=null; } else sortState={col:c,dir:1};
+  // asc -> desc -> back to the default (by name); the name column just toggles
+  if(sortState.col===c){ if(sortState.dir>0) sortState.dir=-1; else sortState=c==='__name'?{col:c,dir:1}:{...DEFAULT_SORT}; }
+  else sortState={col:c,dir:1};
   const cur=view[act.r]; renderTable(); const r=view.indexOf(cur); if(r>=0) moveTo(r,act.c);
 });
 grid.addEventListener('contextmenu',e=>{

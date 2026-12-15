@@ -16,7 +16,8 @@ let colWidths=layout.widths;
 let fileHandle=null, fileName='';
 let undoStack=[], redoStack=[];
 let view=[];            // indexes into lib.syms (after filter/sort)
-let sortState={col:null,dir:1};
+const DEFAULT_SORT={col:'__name',dir:1};
+let sortState={...DEFAULT_SORT};
 let filterText='';
 let act={r:0,c:1}, anchor={r:0,c:1};
 let editing=null;

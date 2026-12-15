@@ -80,12 +80,34 @@ function buildOutput(){
   return {text:out,count:edits.length};
 }
 
+/* Order the top-level symbols the way KiCad writes them: base symbols first, then derived ones
+   (by inheritance depth), each group by name compared character by character. Saving here and
+   then in KiCad (or the other way round) therefore doesn't shuffle the file. */
+function kicadOrder(text){
+  const root=parseSexpr(text);
+  const nodes=kids(root,'symbol');
+  if(nodes.length<2) return text;
+  const byName=new Map(nodes.map(n=>[n.c[1].v,n]));
+  const depth=n=>{ let d=0, cur=n, guard=0;
+    while(guard++<20){ const e=kid(cur,'extends'); if(!e) break; const p=byName.get(e.c[1].v); if(!p) break; d++; cur=p; }
+    return d; };
+  const items=nodes.map((n,i)=>({n,i,name:n.c[1].v,d:depth(n)}));
+  const sorted=items.slice().sort((a,b)=>a.d-b.d||(a.name<b.name?-1:a.name>b.name?1:0));
+  if(sorted.every((x,i)=>x.i===i)) return text;
+  // each block = from the start of its line to its closing parenthesis; between blocks only whitespace
+  const lineStart=n=>text.lastIndexOf('\n',n.s-1)+1;
+  for(let i=1;i<nodes.length;i++) if(!/^\s*$/.test(text.slice(nodes[i-1].e,lineStart(nodes[i])))) return text;
+  const EOL=text.includes('\r\n')?'\r\n':'\n';
+  const first=nodes[0], last=nodes[nodes.length-1];
+  return text.slice(0,lineStart(first))+sorted.map(x=>text.slice(lineStart(x.n),x.n.e)).join(EOL)+text.slice(last.e);
+}
+
 async function save(as){ try{ await save0(as); } finally{ saving=false; } }
 async function save0(as){
   if(!lib) return;
   commitEdit();
   let out;
-  try{ out=buildOutput(); parseSexpr(out.text); }catch(err){ status('Uložení selhalo: '+err.message,'err'); return; }
+  try{ out=buildOutput(); out.text=kicadOrder(out.text); parseSexpr(out.text); }catch(err){ status('Uložení selhalo: '+err.message,'err'); return; }
   try{
     if(serverMode){
       saving=true;

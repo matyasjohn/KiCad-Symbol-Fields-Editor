@@ -12,7 +12,7 @@ function loadText(text,name,handle,keep){
   lib=newLib;
   fileHandle=handle||null; fileName=name; changedOnDisk=false;
   columns=collectColumns(layoutOrder()); hiddenCols=new Set(layout.hidden); undoStack=[]; redoStack=[];
-  if(!prev){ sortState={col:null,dir:1}; filterText=''; document.getElementById('search').value=''; }
+  if(!prev){ sortState={...(layout.sort||DEFAULT_SORT)}; filterText=''; document.getElementById('search').value=''; }
   document.getElementById('search').disabled=false;
   act={r:0,c:1}; anchor={r:0,c:1};
   document.getElementById('empty').style.display='none';
